@@ -34,14 +34,10 @@ jobs:
       # package metadata, so without it pip can install releases it doesn't support.
       - name: Install test dependencies
         run: |
-          pip install --no-deps pytest-homeassistant-custom-component
-          ha_version="$(python -c '
-          from importlib.metadata import requires
-          prefix = "homeassistant=="
-          reqs = requires("pytest-homeassistant-custom-component")
-          print(next(r.removeprefix(prefix) for r in reqs if r.startswith(prefix)))
-          ')"
-          pip install pytest-homeassistant-custom-component ruff \
+          pip install --no-deps pytest-homeassistant
+          # Its releases carry the version of Home Assistant they are for.
+          ha_version="$(python -c 'from importlib.metadata import version; print(version("pytest-homeassistant"))')"
+          pip install pytest-homeassistant ruff==0.17.8 \
             -c "https://raw.githubusercontent.com/home-assistant/core/${ha_version}/homeassistant/package_constraints.txt"
       - run: ruff check . && ruff format --check .
       - run: pytest

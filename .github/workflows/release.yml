@@ -19,6 +19,6 @@ jobs:
           mv m.json custom_components/edulink/manifest.json
       - name: Zip integration
         run: cd custom_components/edulink && zip -r ../../edulink.zip .
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: edulink.zip

@@ -8,12 +8,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
-from unittest.mock import PropertyMock, patch
 
 import aiohttp
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.test_util.aiohttp import (
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.test_util.aiohttp import (
     AiohttpClientMocker,
     AiohttpClientMockResponse,
 )
@@ -44,26 +43,9 @@ def load(name: str) -> dict[str, Any]:
 
 
 @pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Enable custom integrations."""
-    return
-
-
-@pytest.fixture(autouse=True)
 async def uk_time_zone(hass):
     """Run Home Assistant in the school's time zone, as real users do."""
     await hass.config.async_set_time_zone("Europe/London")
-
-
-@pytest.fixture
-def entity_registry_enabled_by_default():
-    """Create entities that are disabled by default as enabled."""
-    with patch(
-        "homeassistant.helpers.entity.Entity.entity_registry_enabled_default",
-        new_callable=PropertyMock,
-        return_value=True,
-    ):
-        yield
 
 
 class FakeEdulink:

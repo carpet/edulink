@@ -187,9 +187,11 @@ Diagnostics downloads contain counts only, never names, homework text or purchas
 ## Development
 
 ```bash
-pip install pytest-homeassistant-custom-component ruff
+pip install pytest-homeassistant ruff==0.17.8
 pytest
 ruff check . && ruff format --check .
 ```
+
+CI also applies Home Assistant's `package_constraints.txt` for the matching version, so its dependency versions can differ from a plain local install.
 
 Tests use synthetic fixtures in `tests/fixtures/`.
