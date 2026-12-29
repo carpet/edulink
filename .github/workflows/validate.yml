@@ -30,6 +30,18 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
-      - run: pip install pytest-homeassistant-custom-component ruff
+      # Home Assistant pins its dependencies in a constraints file, not in its
+      # package metadata, so without it pip can install releases it doesn't support.
+      - name: Install test dependencies
+        run: |
+          pip install --no-deps pytest-homeassistant-custom-component
+          ha_version="$(python -c '
+          from importlib.metadata import requires
+          prefix = "homeassistant=="
+          reqs = requires("pytest-homeassistant-custom-component")
+          print(next(r.removeprefix(prefix) for r in reqs if r.startswith(prefix)))
+          ')"
+          pip install pytest-homeassistant-custom-component ruff \
+            -c "https://raw.githubusercontent.com/home-assistant/core/${ha_version}/homeassistant/package_constraints.txt"
       - run: ruff check . && ruff format --check .
       - run: pytest
